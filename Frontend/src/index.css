@@ -408,6 +408,38 @@ h3 {
 .auth-link { color:var(--accent-text); }
 .auth-link:hover { color:var(--accent-text); text-decoration:underline; text-underline-offset:4px; }
 .auth-page :is(a,button,input):focus-visible { outline:2px solid var(--accent-text); outline-offset:4px; }
+
+.login-page { padding: clamp(20px, 5vw, 64px) 16px; }
+.login-card { max-width: 1032px; padding: 18px; gap: 18px; }
+.login-illustration-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 48px) clamp(22px, 3.5vw, 44px) 0;
+  color: #fff;
+  background: radial-gradient(ellipse at 70% 88%, #554126, transparent 56%), #111827;
+}
+.login-illustration-panel h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  line-height: 1.06;
+  letter-spacing: -.05em;
+}
+.login-illustration-panel p { margin-top: 16px; max-width: 29ch; color: #e5e7eb; line-height: 1.6; }
+.login-illustration { width: 100%; max-height: 305px; object-fit: contain; object-position: center bottom; }
+.login-form-panel { min-width: 0; padding: 12px clamp(14px, 2.8vw, 38px) 24px; }
+.login-panel-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.login-theme { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 8px; color: var(--heading); }
+.login-theme:hover { background: var(--nav-hover); }
+.login-form-heading { margin-top: 25px; text-align: center; }
+.login-form .brand-input { height: 52px; border-radius: 10px; background: var(--background); }
+.login-form label { text-transform: none; letter-spacing: normal; font-size: .875rem; }
+
+@media (max-width: 767px) {
+  .login-card { padding: 10px; }
+  .login-illustration-panel { display: none; }
+}
 @media (min-width:768px) { .auth-welcome { border-radius:0 70px 70px 0; } }
 @media (max-width:767px) { .auth-page { padding:76px 16px 24px; } .auth-card { max-width:540px; grid-template-columns:1fr; border-radius:18px; } .auth-welcome { padding:28px; } .auth-welcome-copy { padding:30px 0 0; } .auth-welcome-copy > p:not(.auth-eyebrow),.auth-welcome-footer { display:none; } .auth-home { margin-top:18px; } .auth-form-panel { padding:32px 28px; } }
 @media (prefers-reduced-motion:reduce) { .auth-page * { transition:none; } }

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../services/api.js';
 import logo from '../Images/logo/logo.png';
+import loginIllustration from '../Images/login-illustration.png';
 import { firstAllowedPage } from '../services/pageAccess.js';
 
 function ThemeIcon({ dark }) {
@@ -227,18 +228,42 @@ export function LoginPage({ dark, onToggleTheme }) {
   }
 
   return (
-    <AuthLayout dark={dark} onToggleTheme={onToggleTheme} eyebrow="Secure access" title="Welcome back">
-      <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
-        <Field label="Email address" type="email" name="email" autoComplete="email" placeholder="admin@halsan.so" />
-        <Field label="Password" type="password" name="password" autoComplete="current-password" placeholder="Enter your password" />
-        <div className="flex justify-end">
-          <Link to="/admin/forgot-password" className={`text-sm ${linkClass}`}>Forgot password?</Link>
-        </div>
-        {message && <p className="rounded-[5px] border border-[var(--accent-text)]/30 bg-[var(--accent-text)]/10 px-4 py-3 text-sm text-[var(--accent-text)]">{message}</p>}
-        <button type="submit" disabled={busy} className={submitClass + ' disabled:opacity-50'}>{busy ? 'Logging in…' : 'Log in'}</button>
-      </form>
-      <p className="mt-6 text-center text-sm text-[var(--muted)]">Don&apos;t have an account? <Link to="/signup" className={linkClass}>Create account</Link></p>
-    </AuthLayout>
+    <main className="auth-page login-page">
+      <div className="auth-card login-card">
+        <aside className="login-illustration-panel">
+          <div>
+            <h2>Make time<br />to learn.</h2>
+            <p>Pick up where you left off and see what’s next in your courses.</p>
+          </div>
+          <img src={loginIllustration} alt="" className="login-illustration" />
+        </aside>
+        <section className="login-form-panel" aria-labelledby="login-title">
+          <div className="login-panel-controls">
+            <Link to="/home" className="auth-link text-sm font-medium">← Back to website</Link>
+            <button type="button" onClick={onToggleTheme} aria-label={dark ? 'Use light mode' : 'Use dark mode'} className="login-theme">
+              <ThemeIcon dark={dark} />
+            </button>
+          </div>
+          <div className="login-form-heading">
+            <span className="inline-flex items-center gap-2 font-semibold text-[var(--heading)]">
+              <img src={logo} alt="" className="size-8 rounded-md" /> Halsan Academy
+            </span>
+            <h1 id="login-title" className="mt-4 text-[var(--heading)]">Welcome back</h1>
+            <p className="mt-2 text-sm text-[var(--muted)]">Log in to your Halsan Academy account.</p>
+          </div>
+          <form className="login-form mt-7 space-y-5" onSubmit={handleSubmit}>
+            <Field label="Email address" type="email" name="email" autoComplete="username" placeholder="you@example.com" />
+            <Field label="Password" type="password" name="password" autoComplete="current-password" placeholder="Enter your password" />
+            <div className="flex justify-end">
+              <Link to="/admin/forgot-password" className={`text-sm ${linkClass}`}>Forgot password?</Link>
+            </div>
+            {message && <p role={busy ? 'status' : 'alert'} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm">{message}</p>}
+            <button type="submit" disabled={busy} className={submitClass + ' disabled:opacity-50'}>{busy ? 'Logging in…' : 'Log in'}</button>
+          </form>
+          <p className="mt-6 text-center text-sm text-[var(--muted)]">Don&apos;t have an account? <Link to="/signup" className={linkClass}>Create account</Link></p>
+        </section>
+      </div>
+    </main>
   );
 }
 
