@@ -9,7 +9,7 @@ import CoursePlayerPage from './components/CoursePlayerPage.jsx';
 import LearningPage from './components/LearningPage.jsx';
 import CourseDetailPage from './components/CourseDetailPage.jsx';
 import { useCallback, useEffect, useState } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router';
+import { matchPath, Navigate, Route, Routes, useLocation } from 'react-router';
 import { ForgotPasswordPage, LoginPage, SignUpPage, SetPasswordPage, VerifyEmailPage } from './components/AuthPages.jsx';
 import CategoriesPage from './components/CategoriesPage.jsx';
 import CoursesPage from './components/CoursesPage.jsx';
@@ -186,8 +186,11 @@ export default function App() {
   useEffect(() => {
     api.health().then(() => setConnected(true)).catch(() => setConnected(false));
     loadUsers();
-    loadAdmins();
-  }, [loadAdmins, loadUsers]);
+  }, [loadUsers]);
+
+  useEffect(() => {
+    if (matchPath('/admin/users', location.pathname)) loadAdmins();
+  }, [location.pathname, loadAdmins]);
 
   const authPageProps = {
     dark,

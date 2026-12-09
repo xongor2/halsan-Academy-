@@ -10,9 +10,10 @@ const strongPassword = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/;
 export async function getAdmins(_request, response, next) {
   try {
     const [users] = await pool.execute(
-      `SELECT id, name, email, role, is_system_admin, created_at
-       FROM admin_accounts
-       ORDER BY is_system_admin DESC, created_at DESC`,
+      `SELECT a.id, a.name, a.email, a.role, a.is_system_admin, a.created_at, p.image AS avatar
+       FROM admin_accounts a
+       LEFT JOIN account_profile_images p ON p.account_id = a.id
+       ORDER BY a.is_system_admin DESC, a.created_at DESC`,
     );
     response.json({ users });
   } catch (error) {

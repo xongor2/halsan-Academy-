@@ -125,7 +125,9 @@ export default function UsersPage({ users, loading, connected, onRefresh }) {
                 <tr key={user.id} className="border-b border-[var(--border)] last:border-0">
                   <td className="px-3 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--inverse-surface)] text-xs font-bold text-white ring-2 ring-[var(--accent-primary)]">{initials(user.name)}</span>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--inverse-surface)] text-xs font-bold text-white ring-2 ring-[var(--accent-primary)]">
+                        {user.avatar ? <img src={user.avatar} alt="" className="size-full object-cover" /> : initials(user.name)}
+                      </span>
                       <div>
                         <p className="font-bold text-[var(--heading)]">{user.name}</p>
                         <p className="mt-0.5 text-sm text-[var(--muted)]">{user.email}</p>
