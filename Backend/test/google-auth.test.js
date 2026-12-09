@@ -16,7 +16,7 @@ test('Google creates and links student accounts while preserving account boundar
   });
 
   const existingPassword = 'LocalExample$1';
-  const student = { id: 2, role: 'Student', is_system_admin: 0, password_setup_pending: 0, password_hash: hashPassword(existingPassword) };
+  const student = { id: 2, email: 'student@gmail.com', role: 'Student', is_system_admin: 0, password_setup_pending: 0, password_hash: hashPassword(existingPassword) };
   const admin = { id: 1, role: 'Super Admin', is_system_admin: 1, password_setup_pending: 0 };
   const accounts = new Map([['student@gmail.com', student], ['owner@gmail.com', admin]]);
   const linked = new Map();
@@ -49,7 +49,7 @@ test('Google creates and links student accounts while preserving account boundar
       if (sql.includes('FROM portal_accounts')) return [[]];
       if (sql.includes('FROM admin_roles')) return [[{ name: 'Student' }]];
       if (sql.startsWith('INSERT INTO admin_accounts')) {
-        accounts.set(params[1], { id: 3, role: params[3], is_system_admin: 0, password_setup_pending: 0 });
+        accounts.set(params[1], { id: 3, email: params[1], role: params[3], is_system_admin: 0, password_setup_pending: 0 });
         return [{ insertId: 3 }];
       }
       if (sql.startsWith('INSERT IGNORE INTO users')) return [{}];
@@ -93,6 +93,18 @@ test('Google creates and links student accounts while preserving account boundar
   assert.match((await registered.json()).token, /^[a-f0-9]{64}$/);
   assert.deepEqual(sessionOwners, [2, 2, 3]);
 
-  student.role = 'Teacher';
-  assert.equal((await signIn('student:first')).status, 403);
+  const promoted = accounts.get('new@gmail.com');
+  promoted.role = 'Admin';
+  assert.equal((await signIn('new:student')).status, 200);
+  assert.equal((await signIn('new:unlinked')).status, 403);
+  assert.equal(sessionOwners.at(-1), promoted.id);
+
+  promoted.is_system_admin = 1;
+  assert.equal((await signIn('new:student')).status, 403);
+  promoted.is_system_admin = 0;
+  promoted.password_setup_pending = 1;
+  assert.equal((await signIn('new:student')).status, 403);
+  promoted.password_setup_pending = 0;
+  promoted.email = 'updated@gmail.com';
+  assert.equal((await signIn('new:student')).status, 403);
 });

@@ -72,13 +72,16 @@ router.post('/', async (request, response, next) => {
     connection = await pool.getConnection();
     await connection.beginTransaction();
     const [linked] = await connection.execute(
-      'SELECT a.id, a.role, a.is_system_admin, a.password_setup_pending FROM student_google_identities g JOIN admin_accounts a ON a.id=g.account_id WHERE g.google_subject=? FOR UPDATE',
+      'SELECT a.id, a.email, a.is_system_admin, a.password_setup_pending FROM student_google_identities g JOIN admin_accounts a ON a.id=g.account_id WHERE g.google_subject=? FOR UPDATE',
       [subject],
     );
     let accountId = linked[0]?.id;
 
     if (accountId) {
-      if (!isStudent(linked[0])) fail(403, 'Google sign-in is available for student accounts only.');
+      const account = linked[0];
+      if (account.is_system_admin || account.password_setup_pending || account.email.toLowerCase() !== email) {
+        fail(403, 'Use the regular login for this account.');
+      }
     } else {
       const [existing] = await connection.execute(
         'SELECT id, role, is_system_admin, password_setup_pending, password_hash FROM admin_accounts WHERE email=? FOR UPDATE',
