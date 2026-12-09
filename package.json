@@ -1,0 +1,15 @@
+{
+  "name": "midnimo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "Frontend",
+    "Backend"
+  ],
+  "scripts": {
+    "start": "node Backend/src/server.js",
+    "dev:frontend": "npm run dev --workspace=midnimo-frontend",
+    "dev:backend": "npm run dev --workspace=midnimo-backend",
+    "build": "npm run build --workspace=midnimo-frontend"
+  }
+}
