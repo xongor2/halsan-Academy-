@@ -69,6 +69,12 @@ npm run dev:frontend
 
 Sign in with the main admin email and password from your local configuration. The admin dashboard is at `/admin/dashboard`.
 
+### Optional Google sign-in for students
+
+Create an OAuth **Web application** client in Google Cloud and add the exact frontend origins you use, such as `https://halsanacademy.com` and `http://localhost:5173`, under **Authorized JavaScript origins**. Set `GOOGLE_CLIENT_ID` in the backend environment and restart the backend. The login and signup pages load the official Google button when the client ID is configured.
+
+Students with an existing Halsan Academy account confirm their current password once to link Google. New students can register with Gmail or Google Workspace. Staff and the main admin use the regular sign-in form.
+
 ## Build and test
 
 Set `VITE_API_URL=/api` in `Frontend/.env` before building to serve the frontend and API on the same origin.

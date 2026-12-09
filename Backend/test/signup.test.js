@@ -39,7 +39,7 @@ test('public signup assigns the stored Student role and ignores injected privile
     assert.equal(sessionHash, createHash('sha256').update(data.token).digest('hex'));
     assert.notEqual(sessionHash, data.token);
     assert.deepEqual(data.account.page_permissions, ['my-courses', 'profile']);
-    assert.equal(firstAllowedPage(data.account), '/admin/my-courses');
+    assert.equal(firstAllowedPage(data.account), '/student/dashboard');
     assert.equal(inserted.params[3], 'Student');
     assert.match(inserted.sql, /FALSE/);
     assert.notEqual(inserted.params[2], body.password);

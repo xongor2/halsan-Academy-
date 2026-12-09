@@ -5,6 +5,7 @@ import { api } from '../services/api.js';
 import logo from '../Images/logo/logo.png';
 import loginIllustration from '../Images/login-illustration.png';
 import { firstAllowedPage } from '../services/pageAccess.js';
+import GoogleSignIn from './GoogleSignIn.jsx';
 
 function ThemeIcon({ dark }) {
   return dark ? (
@@ -99,6 +100,13 @@ function Field({ label, type = 'text', name, autoComplete, placeholder, value, o
 
 const submitClass = 'auth-submit flex w-full items-center justify-center rounded-lg px-5 py-3.5 font-bold transition duration-200 disabled:cursor-not-allowed';
 const linkClass = 'auth-link font-bold transition';
+
+async function completeSignIn(token) {
+  sessionStorage.setItem('midnimo-session', token);
+  const account = await settingsApi('/auth/me');
+  const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+  window.location.assign(returnTo && /^(?:\/courses\/[^/?#]+|\/checkout)$/.test(returnTo) ? returnTo : firstAllowedPage(account) || '/admin/dashboard');
+}
 
 export function SignUpPage({ dark, onToggleTheme }) {
   const [message, setMessage] = useState('');
@@ -202,6 +210,7 @@ export function SignUpPage({ dark, onToggleTheme }) {
           {submitting ? 'Creating account...' : 'Create account'}
         </button>
       </form>
+      <GoogleSignIn dark={dark} onSignIn={completeSignIn} />
       <p className="mt-6 text-center text-sm text-[var(--muted)]">Already have an account? <Link to="/login" className={linkClass}>Log in</Link></p>
     </AuthLayout>
   );
@@ -219,10 +228,7 @@ export function LoginPage({ dark, onToggleTheme }) {
     setMessage('Logging in…');
     try {
       const result = await writeSettings('/auth/login', { email: form.get('email'), password: form.get('password') });
-      sessionStorage.setItem('midnimo-session', result.token);
-      const account = await settingsApi('/auth/me');
-      const returnTo = new URLSearchParams(window.location.search).get('returnTo');
-      window.location.assign(returnTo && /^(?:\/courses\/[^/?#]+|\/checkout)$/.test(returnTo) ? returnTo : firstAllowedPage(account) || '/admin/dashboard');
+      await completeSignIn(result.token);
     } catch (error) { setMessage(error.message); }
     finally { setBusy(false); }
   }
@@ -260,6 +266,7 @@ export function LoginPage({ dark, onToggleTheme }) {
             {message && <p role={busy ? 'status' : 'alert'} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm">{message}</p>}
             <button type="submit" disabled={busy} className={submitClass + ' disabled:opacity-50'}>{busy ? 'Logging in…' : 'Log in'}</button>
           </form>
+          <GoogleSignIn dark={dark} onSignIn={completeSignIn} />
           <p className="mt-6 text-center text-sm text-[var(--muted)]">Don&apos;t have an account? <Link to="/signup" className={linkClass}>Create account</Link></p>
         </section>
       </div>

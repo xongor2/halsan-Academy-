@@ -18,6 +18,7 @@ import { adminAccess, superAdminAccess, pageAccess } from './middleware/adminAcc
 import pool from './config/database.js';
 import roleRoutes from './routes/roleRoutes.js';
 import signupRoutes from './routes/signupRoutes.js';
+import googleAuthRoutes from './routes/googleAuthRoutes.js';
 import passwordSetupRoutes from './routes/passwordSetupRoutes.js';
 import studentRoutes from './routes/studentRoutes.js';
 import publicCourseRoutes from './routes/publicCourseRoutes.js';
@@ -66,6 +67,7 @@ app.use('/api/admin/individual-course-categories', ...pageAccess('categories', '
   next();
 }, courseCategoryRoutes);
 app.use('/api/admin/individual-courses', ...pageAccess('courses'), individualCourseRoutes);
+app.use('/api/settings/auth/google', googleAuthRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/auth/signup', signupRoutes);
 app.use('/api/auth/set-password', passwordSetupRoutes);
