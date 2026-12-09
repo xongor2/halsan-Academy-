@@ -11,6 +11,7 @@ import { ensureBaseSchema } from './config/ensureBaseSchema.js';
 import { ensureRoleSchema } from './routes/roleRoutes.js';
 import { ensurePasswordSetupSchema } from './routes/passwordSetupRoutes.js';
 import { ensureGoogleIdentitySchema } from './routes/googleAuthRoutes.js';
+import { ensureSignupVerificationSchema } from './routes/signupRoutes.js';
 
 const port = Number(process.env.PORT || 5000);
 const host = process.env.HOST;
@@ -21,6 +22,7 @@ async function startServer() {
     await ensureBaseSchema();
     const mainAdmin = await bootstrapMainAdmin();
     await ensureGoogleIdentitySchema();
+    await ensureSignupVerificationSchema();
     await ensureRoleSchema();
     await ensureCourseCategorySchema();
     await ensureOrderSchema();

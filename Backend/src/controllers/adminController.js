@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { invitationEmailConfigured, sendPasswordInvitation } from '../services/invitationMail.js';
+import { invitationEmailConfigured, sendPasswordInvitation, sendRoleChangeNotice } from '../services/invitationMail.js';
 import { invitationHash } from '../routes/passwordSetupRoutes.js';
 import { validateSignup } from '../routes/signupRoutes.js';
 import pool from '../config/database.js';
@@ -87,6 +87,7 @@ export async function resendInvitation(req, res, next) {
 }
 
 export async function updateAdmin(request, response, next) {
+  let connection;
   try {
     const id = Number(request.params.id);
     const name = request.body.name?.trim();
@@ -97,27 +98,45 @@ export async function updateAdmin(request, response, next) {
       return response.status(400).json({ message: 'Valid user, name, and email are required.' });
     }
 
-    const [accounts] = await pool.execute(
-      'SELECT is_system_admin FROM admin_accounts WHERE id = ? LIMIT 1',
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
+    const [roles] = await connection.execute('SELECT name FROM admin_roles WHERE name=? AND is_system=FALSE FOR UPDATE', [role]);
+    const [accounts] = await connection.execute(
+      'SELECT role, is_system_admin FROM admin_accounts WHERE id = ? FOR UPDATE',
       [id],
     );
-    if (accounts.length === 0) return response.status(404).json({ message: 'User not found.' });
-    if (accounts[0].is_system_admin) return response.status(403).json({ message: 'The Main Admin cannot be changed.' });
+    const account = accounts[0];
+    if (!account) throw Object.assign(new Error('User not found.'), { status: 404 });
+    if (account.is_system_admin) throw Object.assign(new Error('The Main Admin cannot be changed.'), { status: 403 });
+    if (!roles.length) throw Object.assign(new Error('Select an available custom role.'), { status: 400 });
 
-    const [roles] = await pool.execute('SELECT name FROM admin_roles WHERE name=? AND is_system=FALSE', [role]);
-    if (!roles.length) return response.status(400).json({ message: 'Select an available custom role.' });
-
-    await pool.execute(
+    const newRole = roles[0].name;
+    await connection.execute(
       'UPDATE admin_accounts SET name = ?, email = ?, role = ? WHERE id = ?',
-      [name, email, role, id],
+      [name, email, newRole, id],
     );
-    return response.json({ message: 'User updated successfully.' });
+    await connection.commit();
+    connection.release();
+    connection = null;
+
+    if (account.role.toLowerCase() === newRole.toLowerCase()) {
+      return response.json({ message: 'User updated successfully.' });
+    }
+
+    try {
+      await sendRoleChangeNotice({ email, name, previousRole: account.role, role: newRole });
+      return response.json({ message: 'User role updated and notification email sent.' });
+    } catch {
+      return response.json({ message: 'User role updated, but we could not send the notification email.' });
+    }
   } catch (error) {
+    if (connection) await connection.rollback();
     if (error.code === 'ER_DUP_ENTRY') {
       return response.status(409).json({ message: 'That email is already registered.' });
     }
+    if (error.status) return response.status(error.status).json({ message: error.message });
     return next(error);
-  }
+  } finally { connection?.release(); }
 }
 
 export async function deleteAdmin(request, response, next) {

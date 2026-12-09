@@ -58,6 +58,7 @@ export const api = {
   getPublicCourse: (slug, signal) => request('/courses/' + encodeURIComponent(slug), { signal }),
   getPublicCourses: (signal) => request('/courses', { signal }),
   signup: (user) => request('/auth/signup', { method: 'POST', body: JSON.stringify(user) }),
+  verifySignup: (token) => request('/auth/signup/verify', { method: 'POST', body: JSON.stringify({ token }) }),
   health: () => request('/health'),
   getUsers: () => request('/users'),
   getStudents: (page, search, signal) => request('/admin/students?' + new URLSearchParams({ page, search }), { signal }),

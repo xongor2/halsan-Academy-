@@ -47,7 +47,7 @@ Copy-Item Frontend/.env.example Frontend/.env
 
 Update the `DB_*` values in your local `Backend/.env` to match your MySQL connection. Set `MAIN_ADMIN_NAME`, `MAIN_ADMIN_EMAIL`, and `MAIN_ADMIN_PASSWORD` there to create the first admin on a fresh database. An existing main admin keeps their current credentials.
 
-The [frontend example](Frontend/.env.example) points `VITE_API_URL` to `http://localhost:5000/api`. If you change ports, update `VITE_API_URL` and `CLIENT_URL` to match. For outgoing invitation emails, configure `APP_URL` and the `SMTP_*` settings in `Backend/.env`.
+The [frontend example](Frontend/.env.example) points `VITE_API_URL` to `http://localhost:5000/api`. If you change ports, update `VITE_API_URL` and `CLIENT_URL` to match. For invitation and signup verification emails, configure `APP_URL` and the `SMTP_*` settings in `Backend/.env` or the hosting environment. The SMTP account must be authorized to send signup verification from `info@halsanacademy.com`.
 
 ### 3. Start both services
 

@@ -39,13 +39,15 @@ export default function UsersPage({ users, loading, connected, onRefresh }) {
     const form = new FormData(event.currentTarget);
     setBusyId(editingUser.id);
     setActionError('');
+    setMessage('');
     try {
-      await api.updateAdmin(editingUser.id, {
+      const result = await api.updateAdmin(editingUser.id, {
         name: form.get('name'),
         email: form.get('email'),
         role: form.get('role'),
       });
       setEditingUser(null);
+      setMessage(result.message);
       await onRefresh();
     } catch (error) {
       setActionError(error.message);

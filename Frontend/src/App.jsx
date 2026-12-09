@@ -10,7 +10,7 @@ import LearningPage from './components/LearningPage.jsx';
 import CourseDetailPage from './components/CourseDetailPage.jsx';
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
-import { ForgotPasswordPage, LoginPage, SignUpPage, SetPasswordPage } from './components/AuthPages.jsx';
+import { ForgotPasswordPage, LoginPage, SignUpPage, SetPasswordPage, VerifyEmailPage } from './components/AuthPages.jsx';
 import CategoriesPage from './components/CategoriesPage.jsx';
 import CoursesPage from './components/CoursesPage.jsx';
 import PublicCoursesPage from './components/PublicCoursesPage.jsx';
@@ -201,11 +201,12 @@ export default function App() {
     return <Navigate to="/admin/dashboard" replace />;
   }
 
-  if (['/login', '/signup', '/admin/forgot-password', '/set-password'].includes(location.pathname)) {
+  if (['/login', '/signup', '/admin/forgot-password', '/set-password', '/verify-email'].includes(location.pathname)) {
     return (
       <Routes>
         <Route path="/login" element={<LoginPage {...authPageProps} />} />
         <Route path="/set-password" element={<SetPasswordPage {...authPageProps} />} />
+        <Route path="/verify-email" element={<VerifyEmailPage {...authPageProps} />} />
         <Route path="/signup" element={<SignUpPage {...authPageProps} />} />
         <Route path="/admin/forgot-password" element={<ForgotPasswordPage {...authPageProps} />} />
       </Routes>

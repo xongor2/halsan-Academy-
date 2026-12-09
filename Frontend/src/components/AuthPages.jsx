@@ -1,5 +1,5 @@
 import { settingsApi, writeSettings } from '../services/settingsApi.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../services/api.js';
 import logo from '../Images/logo/logo.png';
@@ -155,9 +155,7 @@ export function SignUpPage({ dark, onToggleTheme }) {
         email,
         password: submittedPassword,
       });
-      sessionStorage.setItem('midnimo-session', result.token);
-      setMessage('Account created. Opening your dashboard…');
-      window.location.assign(firstAllowedPage(result.account) || '/admin/dashboard');
+      setMessage(result.message);
     } catch (requestError) {
       setMessage('');
       setError(requestError.message);
@@ -212,6 +210,38 @@ export function SignUpPage({ dark, onToggleTheme }) {
       </form>
       <GoogleSignIn dark={dark} onSignIn={completeSignIn} />
       <p className="mt-6 text-center text-sm text-[var(--muted)]">Already have an account? <Link to="/login" className={linkClass}>Log in</Link></p>
+    </AuthLayout>
+  );
+}
+
+export function VerifyEmailPage({ dark, onToggleTheme }) {
+  const [token] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('token'));
+  const request = useRef(null);
+  const [error, setError] = useState(token ? '' : 'This verification link is missing its token.');
+
+  useEffect(() => {
+    if (!token) return;
+    window.history.replaceState(window.history.state, '', window.location.pathname);
+    request.current ??= api.verifySignup(token);
+    let active = true;
+    request.current.then(({ token: sessionToken }) => {
+      if (!active) return;
+      sessionStorage.setItem('midnimo-session', sessionToken);
+      window.location.replace('/student/dashboard');
+    }).catch(error => {
+      if (active) setError(error.message);
+    });
+    return () => { active = false; };
+  }, [token]);
+
+  return (
+    <AuthLayout dark={dark} onToggleTheme={onToggleTheme} title="Verify your email">
+      {error ? (
+        <>
+          <p role="alert">{error}</p>
+          <p className="mt-4"><Link className={linkClass} to="/signup">Register again</Link> or <Link className={linkClass} to="/login">log in</Link>.</p>
+        </>
+      ) : <p role="status">Verifying your email and opening your dashboard…</p>}
     </AuthLayout>
   );
 }
