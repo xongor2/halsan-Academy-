@@ -254,10 +254,10 @@ export function LoginPage({ dark, onToggleTheme }) {
             <span className="inline-flex items-center gap-2 font-semibold text-[var(--heading)]">
               <img src={logo} alt="" className="size-8 rounded-md" /> Halsan Academy
             </span>
-            <h1 id="login-title" className="mt-4 text-[var(--heading)]">Welcome back</h1>
+            <h1 id="login-title" className="mt-2 text-[var(--heading)]">Welcome back</h1>
             <p className="mt-2 text-sm text-[var(--muted)]">Log in to your Halsan Academy account.</p>
           </div>
-          <form className="login-form mt-7 space-y-5" onSubmit={handleSubmit}>
+          <form className="login-form mt-4 space-y-3" onSubmit={handleSubmit}>
             <Field label="Email address" type="email" name="email" autoComplete="username" placeholder="you@example.com" />
             <Field label="Password" type="password" name="password" autoComplete="current-password" placeholder="Enter your password" />
             <div className="flex justify-end">
@@ -267,7 +267,7 @@ export function LoginPage({ dark, onToggleTheme }) {
             <button type="submit" disabled={busy} className={submitClass + ' disabled:opacity-50'}>{busy ? 'Logging in…' : 'Log in'}</button>
           </form>
           <GoogleSignIn dark={dark} onSignIn={completeSignIn} />
-          <p className="mt-6 text-center text-sm text-[var(--muted)]">Don&apos;t have an account? <Link to="/signup" className={linkClass}>Create account</Link></p>
+          <p className="mt-4 text-center text-sm text-[var(--muted)]">Don&apos;t have an account? <Link to="/signup" className={linkClass}>Create account</Link></p>
         </section>
       </div>
     </main>

@@ -100,7 +100,7 @@ export default function GoogleSignIn({ dark, onSignIn }) {
   if (!clientId) return null;
 
   return (
-    <div className="mt-6 space-y-3 border-t border-[var(--border)] pt-5">
+    <div className="google-sign-in mt-6 space-y-3 border-t border-[var(--border)] pt-5">
       <div ref={button} className="flex min-h-10 justify-center" inert={pending} />
       {pending && <p role="status" className="text-center text-sm">Continuing with Google…</p>}
       {message && <p role={linkCredential ? 'status' : 'alert'} className="text-sm text-[var(--heading)]">{message}</p>}
