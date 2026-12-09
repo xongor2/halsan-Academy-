@@ -42,7 +42,7 @@ export default function PublicHeader({ dark, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const isLoggedIn = Boolean(sessionStorage.getItem('midnimo-session'));
   const portalTarget = isLoggedIn ? '/admin/dashboard' : '/login';
-  const portalLabel = isLoggedIn ? 'Dashboard' : 'Student Portal';
+  const portalLabel = isLoggedIn ? 'Dashboard' : 'Get Start';
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface-raised)] text-[var(--body)]">
@@ -77,13 +77,9 @@ export default function PublicHeader({ dark, onToggleTheme }) {
           to={portalTarget}
           className="hidden items-center gap-2 rounded-[5px] border border-[var(--border)] px-3 py-2 text-xs font-semibold text-[var(--heading)] transition hover:bg-[var(--interactive-hover-bg)] hover:text-[var(--interactive-hover-text)] sm:flex"
         >
-          {isLoggedIn ? (
+          {isLoggedIn && (
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" />
             </svg>
           )}
           {portalLabel}
