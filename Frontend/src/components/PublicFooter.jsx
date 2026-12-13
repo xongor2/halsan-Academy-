@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router';
 import PublicPopup from './PublicPopup.jsx';
 import SocialLinks from './SocialLinks.jsx';
 import footerLogo from '../Images/logo/Footer Logo.png';
+import { contactAddress, contactPhone, contactPhoneHref } from '../services/contactDetails.js';
 
 const quickLinks = [
   ['Home', '/home'],
@@ -72,14 +73,11 @@ export default function PublicFooter() {
               <address className="mt-6 space-y-4 not-italic leading-relaxed">
                 <div className="flex items-start gap-3">
                   <FooterIcon><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></FooterIcon>
-                  <span>Via XX Settembre, 1</span>
+                  <span>{contactAddress}</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <FooterIcon><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 20 4 14 3 5a2 2 0 0 1 2-2Z" /></FooterIcon>
-                  <div className="flex flex-col items-start">
-                    <a href="tel:+252615037177" className={linkClass}>+252 61 5037177</a>
-                    <a href="tel:+393662591124" className={linkClass}>+39 366 259 1124</a>
-                  </div>
+                  <a href={contactPhoneHref} className={linkClass}>{contactPhone}</a>
                 </div>
                 <div className="flex items-start gap-3">
                   <FooterIcon><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m3 6 9 7 9-7" /></FooterIcon>

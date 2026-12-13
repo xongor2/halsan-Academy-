@@ -1,11 +1,8 @@
 import PublicHeader from './PublicHeader.jsx';
 import PublicFooter from './PublicFooter.jsx';
+import { contactAddress, contactPhone, contactPhoneHref } from '../services/contactDetails.js';
 
 const contactEmail = 'info@halsan.so';
-const offices = [
-  { title: 'Main Office', icon: 'globe', address: 'Via XX Settembre, 1', phones: ['+39 366 259 1124'] },
-  { title: 'Branch Office', icon: 'pin', address: 'Dhusamareeb Road, Abudwak, Somalia', phones: ['+252 61 229 9770', '+252 61 5037177'] },
-];
 
 const icons = {
   globe: <><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></>,
@@ -28,23 +25,21 @@ function ContactIcon({ name, className = 'size-5 shrink-0' }) {
   );
 }
 
-function OfficeCard({ office }) {
+function OfficeCard() {
   return (
     <article className={cardClass}>
       <div className="flex items-center gap-5">
-        <span className={iconTile}><ContactIcon name={office.icon} className="size-7" /></span>
-        <h2 className="text-[22px]! text-[var(--heading)]">{office.title}</h2>
+        <span className={iconTile}><ContactIcon name="globe" className="size-7" /></span>
+        <h2 className="text-[22px]! text-[var(--heading)]">Main Office</h2>
       </div>
       <address className="mt-6 space-y-4 border-t border-dashed border-[var(--border)] pt-7 not-italic">
         <div className="flex items-start gap-4">
           <ContactIcon name="pin" className="mt-1 size-4 shrink-0 text-[var(--accent-text)]" />
-          <span>{office.address}</span>
+          <span>{contactAddress}</span>
         </div>
         <div className="flex items-start gap-4">
           <ContactIcon name="phone" className="mt-1 size-4 shrink-0 text-[var(--accent-text)]" />
-          <div className="flex flex-col items-start">
-            {office.phones.map(phone => <a key={phone} className={linkClass} href={'tel:' + phone.replaceAll(' ', '')}>{phone}</a>)}
-          </div>
+          <a className={linkClass} href={contactPhoneHref}>{contactPhone}</a>
         </div>
         <div className="flex items-start gap-4">
           <ContactIcon name="mail" className="mt-1 size-4 shrink-0 text-[var(--accent-text)]" />
@@ -69,15 +64,13 @@ export default function ContactPage({ dark, onToggleTheme }) {
         </section>
 
         <div className="mx-auto max-w-[1000px] space-y-14 sm:space-y-24 lg:space-y-28">
-          <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
-            {offices.map(office => <OfficeCard key={office.title} office={office} />)}
-          </div>
+          <OfficeCard />
 
           <section aria-labelledby="support-hours-title" className={cardClass + ' flex flex-col gap-5 border-[var(--accent-primary)]/35 bg-linear-to-br from-[var(--accent-primary)]/10 to-[var(--surface)] md:flex-row md:items-start'}>
             <span className={iconTile}><ContactIcon name="clock" className="size-8" /></span>
             <div className="min-w-0 flex-1">
               <h2 id="support-hours-title" className="text-[24px]! text-[var(--heading)]">Business Hours &amp; Support</h2>
-              <p className="mt-3 max-w-lg leading-relaxed">Our team is available during standard business hours. For urgent inquiries, please reach out via our branch office hotline.</p>
+              <p className="mt-3 max-w-lg leading-relaxed">Our team is available during standard business hours. For urgent inquiries, call <a className={linkClass} href={contactPhoneHref}>{contactPhone}</a>.</p>
               <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm">
                 <dt className="font-bold text-[var(--accent-text)]">Saturday – Thursday:</dt><dd className="text-[var(--heading)]">8:00 AM – 5:00 PM</dd>
                 <dt className="font-bold text-[var(--accent-text)]">Friday:</dt><dd className="text-[var(--heading)]">Closed</dd>
