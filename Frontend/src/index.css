@@ -14,7 +14,7 @@
   --text-body: #4b5563;
   --nav-hover: #fff4ed;
   --border-color: #e5e7eb;
-  --accent-text: #984b00;
+  --accent-text: var(--accent-primary);
   --on-accent: #111827;
   --inverse-surface: #111827;
   --inverse-text: #ffffff;
@@ -68,7 +68,6 @@
   --text-body: #a0aec0;
   --nav-hover: #2d1f18;
   --border-color: #2d3748;
-  --accent-text: var(--accent-primary);
   --inverse-surface: #1b222c;
   --inverse-muted: #a0aec0;
   --danger: #ffb4ab;
